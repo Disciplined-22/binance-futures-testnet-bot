@@ -1,5 +1,8 @@
 import argparse
 import sys
+
+from binance.exceptions import BinanceAPIException
+from requests.exceptions import RequestException
 from bot.client import get_binance_client
 from bot.orders import OrderManager
 from bot.validators import validate_order_input, validate_symbol
@@ -41,7 +44,14 @@ def main():
         print("✅ Order Successful")
         print(f"ID: {res['orderId']} | Status: {res['status']} | AvgPrice: {res.get('avgPrice', 'N/A')}")
         
+    except BinanceAPIException as e:
+        logger.error("Binance API Error: %s", e.message)
+        print(f"\n❌ Execution Failed: {e}")
+    except RequestException as e:
+        logger.error("Network Error: %s", str(e))
+        print(f"\n❌ Execution Failed: {e}")
     except Exception as e:
+        logger.error("Unexpected Error: %s", str(e))
         print(f"\n❌ Execution Failed: {e}")
 
 if __name__ == "__main__":
