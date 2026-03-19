@@ -6,6 +6,7 @@ def validate_order_input(order_type, price):
 
 def validate_symbol(symbol):
     """Basic check for symbol format."""
-    if not symbol or len(symbol) < 5:
+    #  remove len(symbol) < 5  condition (for the current demo purpose)
+    if not symbol:
         return False, "Invalid Symbol format (e.g., BTCUSDT)."
     return True, None

@@ -8,6 +8,7 @@ from bot.logging_config import setup_logging
 def main():
     logger = setup_logging()
     
+    #  get  params form cli agrs 
     parser = argparse.ArgumentParser(description="Binance Futures Bot")
     parser.add_argument("--symbol", required=True)
     parser.add_argument("--side", required=True, choices=["BUY", "SELL"])
@@ -18,6 +19,7 @@ def main():
     args = parser.parse_args()
 
     # Step 1: Validation
+    #  validate for symbol 
     sym_ok, sym_err = validate_symbol(args.symbol)
     if not sym_ok:
         print(f"❌ {sym_err}")
